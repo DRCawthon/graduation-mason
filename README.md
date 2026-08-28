@@ -1,5 +1,7 @@
 # Messages for Mason
 
+**Live: https://commit2cloud.github.io/mason-grad/**
+
 Voice messages from Mason's graduation party. Static site, no backend, no build step.
 
 ## Files
@@ -18,6 +20,14 @@ Voice messages from Mason's graduation party. Static site, no backend, no build 
 2. Click **✎ Tag mode** at the bottom.
 3. For each card: type who it's from, pick a relationship, add an optional note.
    Edits save to your browser automatically as you go — you can stop and come back.
+
+   Keyboard flow (fastest way to get through 46):
+   - **Enter** — save and jump to the next message, which starts playing
+   - **Shift+Enter** — go back one
+   - **Esc** — replay the current one
+
+   Turning on tag mode auto-plays the first message and puts your cursor in the
+   name box, so you can just listen → type → Enter → repeat.
 4. When done, click **⬇ Download recordings.json**.
 5. Replace `recordings.json` in this folder with the downloaded file, then commit and push.
 
@@ -35,21 +45,18 @@ starts playing it, with a "Show all" button.
 
 ## Deploying to GitHub Pages
 
+Already deployed. To update after tagging:
+
 ```sh
 cd ~/github/mason-grad
-git init && git add -A && git commit -m "Messages for Mason"
-gh repo create mason-grad --public --source=. --push
-gh api -X POST repos/:owner/mason-grad/pages -f build_type=legacy -F 'source[branch]=main' -F 'source[path]=/'
+git add -A && git commit -m "Add tags" && git push
 ```
 
-Live a minute later at `https://<your-username>.github.io/mason-grad/`.
-
-To update after tagging, just `git add -A && git commit -m "tags" && git push`.
+Changes go live in about a minute.
 
 ## Notes
 
-- `MIC00002.MP3` (20 hours, 481 MB — the recorder left running) is **not** included.
-  It exceeds GitHub's hard 100 MB per-file limit. It's still in the iCloud folder.
+- `MIC00002.MP3` (20 hours — recorder left running, white noise) is not included.
 - Four files are under 2.5 seconds and are marked "very short" — probably accidental
   taps. Left in so you can decide.
 - Total site size: ~4.6 MB.
