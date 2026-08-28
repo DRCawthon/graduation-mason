@@ -161,7 +161,36 @@ function editor(r) {
     renderChips();
   };
   box.querySelectorAll('input, select').forEach((i) => { i.onchange = push; });
+
+  box.querySelector('.e-from').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    push();
+    step(r, e.shiftKey ? -1 : 1);
+  });
   return box;
+}
+
+// Tag-mode flow: hear it, type the name, press Enter, next one starts playing.
+function step(from, dir) {
+  const rows = visible();
+  const next = rows[rows.indexOf(from) + dir];
+  if (!next) { stop(); toast('End of list'); return; }
+  const el = listEl.querySelector(`[data-id="${next.id}"]`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  stop();
+  togglePlay(next, el);
+  el.querySelector('.e-from')?.focus();
+}
+
+function replayFocused() {
+  const el = document.activeElement?.closest('.card');
+  if (!el) return;
+  const r = data.find((x) => x.id === el.dataset.id);
+  if (!r) return;
+  stop();
+  togglePlay(r, el);
 }
 
 function togglePlay(r, el) {
@@ -263,9 +292,23 @@ async function init() {
     editMode = !editMode;
     e.target.classList.toggle('on', editMode);
     $('#export').hidden = !editMode;
+    $('#shortcuts').hidden = !editMode;
     stop();
     render();
+    if (editMode) {
+      const first = visible()[0];
+      if (first) {
+        const el = listEl.querySelector(`[data-id="${first.id}"]`);
+        togglePlay(first, el);
+        el.querySelector('.e-from')?.focus();
+      }
+    }
   };
+
+  document.addEventListener('keydown', (e) => {
+    if (!editMode) return;
+    if (e.key === 'Escape') { e.preventDefault(); replayFocused(); }
+  });
 
   $('#export').onclick = exportJson;
 }
