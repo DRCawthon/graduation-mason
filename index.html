@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages for Mason</title>
+<meta property="og:title" content="Messages for Mason">
+<meta property="og:description" content="Voice messages from Mason's graduation party.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Graduation 2026</p>
+  <h1>Messages for Mason</h1>
+  <p class="sub">Voice messages recorded by family and friends at the party. Tap any card to listen.</p>
+</header>
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Search by name or note…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+
+<div id="solo-banner" class="solo-banner" hidden>
+  <span>Showing one shared message.</span>
+  <button id="show-all">Show all messages</button>
+</div>
+
+<main id="list"></main>
+
+<div class="bulk">
+  <button id="playall">▶ Play all in order</button>
+  <button id="edit-toggle">✎ Tag mode</button>
+  <button id="export" hidden>⬇ Download recordings.json</button>
+</div>
+
+<footer>
+  <p>46 messages · Made with love</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
