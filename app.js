@@ -54,7 +54,7 @@ async function share(r) {
   const url = shareUrl(r.id);
   const who = r.from || 'a guest';
   const payload = {
-    title: 'Messages for Mason',
+    title: "Congratulations Mason Cawthon!",
     text: `A graduation message for Mason from ${who}:`,
     url,
   };
