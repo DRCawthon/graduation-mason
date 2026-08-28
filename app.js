@@ -74,8 +74,11 @@ function visible() {
   if (soloId) return data.filter((r) => r.id === soloId);
   const q = query.toLowerCase().trim();
   return data.filter((r) => {
-    if (filterRel && r.relation !== filterRel) return false;
-    if (filterRel === '__untagged' && r.from) return false;
+    if (filterRel === '__untagged') {
+      if (r.from) return false;
+    } else if (filterRel && r.relation !== filterRel) {
+      return false;
+    }
     if (!q) return true;
     return (`${r.from} ${r.note} ${r.id}`).toLowerCase().includes(q);
   });
@@ -202,7 +205,16 @@ function togglePlay(r, el) {
   el.appendChild(audio);
   el.classList.add('playing');
   el.querySelector('.play').textContent = '❚❚';
-  audio.play();
+
+  audio.onerror = () => {
+    el.classList.add('failed');
+    toast(`Could not play ${r.id}`);
+  };
+
+  audio.play().catch((e) => {
+    // Autoplay blocked (common on iOS) — leave controls up so a tap works.
+    if (e.name !== 'NotAllowedError') toast(`Could not play ${r.id}`);
+  });
 
   audio.onended = () => {
     const wasPlayAll = playAllQueue.length > 0;
@@ -260,6 +272,7 @@ async function init() {
   if (shared && data.some((r) => r.id === shared)) {
     soloId = shared;
     $('#solo-banner').hidden = false;
+    $('.toolbar').hidden = true;
   }
 
   renderChips();
@@ -275,6 +288,7 @@ async function init() {
   $('#show-all').onclick = () => {
     soloId = null;
     $('#solo-banner').hidden = true;
+    $('.toolbar').hidden = false;
     history.replaceState({}, '', location.pathname);
     stop();
     render();
