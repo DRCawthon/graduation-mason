@@ -1,6 +1,6 @@
 # Messages for Mason
 
-**Live: https://commit2cloud.github.io/mason-grad/**
+**Live: https://drcawthon.github.io/graduation-mason/**
 
 Voice messages from Mason's graduation party. Static site, no backend, no build step.
 
